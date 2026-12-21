@@ -2,6 +2,14 @@
 
 All notable changes to `k-num-decimal` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `decimal_from_int`, `decimal_rescale`, `decimal_add`, `decimal_sub`, `decimal_cmp`, `decimal_neg`, and `decimal_abs` with overflow checking and round-half-to-even support.
+
+### Changed
+- Optimized `parse_decimal` to accumulate digits directly in `u64` without intermediate string allocation.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

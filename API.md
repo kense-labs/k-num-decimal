@@ -3,8 +3,15 @@
 建议导入名为 `num_decimal`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_decimal(input, options) -> Result
-decimal_diagnostic(error) -> Diagnostic
+parse_decimal(s, scale, round_even, out) -> bool
+decimal_diagnostic(scale) -> const u8[:]
+decimal_from_int(value, scale, out) -> bool
+decimal_rescale(d, new_scale, round_even, out) -> bool
+decimal_add(a, b, out) -> bool
+decimal_sub(a, b, out) -> bool
+decimal_cmp(a, b) -> i64
+decimal_neg(d, out) -> bool
+decimal_abs(d, out) -> bool
 ```
 
 | 契约 | 含义 |
