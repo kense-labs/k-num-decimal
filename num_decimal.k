@@ -3,8 +3,8 @@ namespace num_decimal;
 import std;
 
 struct Decimal { units: i64 = 0, scale: i64 = 0 }
-fn decimal_diagnostic(scale: i64) -> const u8[:] { if scale < 0 || scale > 18 { return "unsupported scale"; } return ""; }
-fn parse_decimal(s: const u8[:], scale: i64, round_even: bool, out: Decimal&) -> bool {
+inline fn decimal_diagnostic(scale: i64) -> const u8[:] { if scale < 0 || scale > 18 { return "unsupported scale"; } return ""; }
+inline fn parse_decimal(s: const u8[:], scale: i64, round_even: bool, out: Decimal&) -> bool {
     if decimal_diagnostic(scale).len != 0 || s.len == 0 { return false; }
     let neg = s[0] == '-'; let start = if neg || s[0] == '+' { 1 } else { 0 };
     var dot = false; var frac = 0; var first = 0; var tail = false;
