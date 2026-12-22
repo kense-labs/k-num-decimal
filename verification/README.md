@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `f7e41cd062554f0da14239bc6dc930f4f3ffcfa8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2830404ac18383d667f90e3edb12fc6d378fc68c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有符号定点十进制，0 至 18 位小数，支持精确模式或中点取偶，溢出拒绝。
-- [独立判据及枚举](model.k) 生成 200 个观察值，期望为真的有 110 个，为假的有 90 个。
+- [独立判据及枚举](model.k) 生成 250 个观察值，期望为真的有 160 个，为假的有 90 个。
 - 输入边界为0.00 至 0.99 按一位小数进行精确转换及中点舍入。
-- 契约文件 SHA-256 为 `8b55a8d24903ce195da037fee3b3ff880f08a75d34a951b53da81a73158934d7`。
+- 契约文件 SHA-256 为 `b69a38aeadfde804968763e0ad1f2025b0ec43f22415b2cb6aacabeec68e3944`。
 
 ## 结果
 
 ```text
-states: 399 generated, 200 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=199 Evaluate=199
+states: 499 generated, 250 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=249 Evaluate=249
 VERDICT: PASS
-states: 401 generated, 201 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=200 Evaluate=200
+states: 501 generated, 251 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=250 Evaluate=250
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if first > 5 || (first == 5 && (tail || n % 2 == 1)) {` 改为 `    if first > 6 || (first == 5 && (tail || n % 2 == 1)) {` 后，第 106 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if first > 5 || (first == 5 && (tail || (mag & 1) == 1)) {` 改为 `if first > 6 || (first == 5 && (tail || (mag & 1) == 1)) {` 后，第 106 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
