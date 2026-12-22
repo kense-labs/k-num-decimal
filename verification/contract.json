@@ -2,7 +2,14 @@
   "scope": "有符号定点十进制，0 至 18 位小数，支持精确模式或中点取偶，溢出拒绝。",
   "domain": "0.00 至 0.99 按一位小数进行精确转换及中点舍入。",
   "mutant": [
-    "    if first > 5 || (first == 5 && (tail || n % 2 == 1)) {",
-    "    if first > 6 || (first == 5 && (tail || n % 2 == 1)) {"
-  ]
+    "if first > 5 || (first == 5 && (tail || (mag & 1) == 1)) {",
+    "if first > 6 || (first == 5 && (tail || (mag & 1) == 1)) {"
+  ],
+  "verifiedBounds": {
+    "full": 250,
+    "prefix": 249,
+    "previousFull": 200,
+    "previousSource": "f7e41cd062554f0da14239bc6dc930f4f3ffcfa8",
+    "preservedRowsSha256": "bbb0a2caf826f1e63433d08d462bf776449271e755278c48921e3decb0a42a81"
+  }
 }
